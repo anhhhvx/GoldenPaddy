@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Paddy — Đồng quê Việt Nam</title>
+</head>
+<body>
+<main id="viewport" aria-label="Cảnh đồng quê 3D"></main>
+<header><span class="brand">GOLDEN PADDY</span><h1>Hương lúa</h1><p>Khám phá đồng quê Việt Nam</p></header>
+<aside>
+  <h2>Thời gian</h2>
+  <div class="choices">
+    <button data-time="morning">Bình minh</button><button data-time="day" class="active">Ban ngày</button><button data-time="sunset">Hoàng hôn</button><button data-time="night">Ban đêm</button>
+  </div>
+  <button id="cycle" style="width:100%;margin-top:6px">Tự động ngày đêm</button>
+  <label for="wind">Sức gió <output id="wind-value">1.0×</output></label>
+  <input type="range" id="wind" min="0" max="2" value="1" step=".1">
+  <div class="bottom"><button id="pause">Tạm dừng</button><button id="reset">Đặt lại góc nhìn</button></div>
+</aside>
+<footer>Kéo để xoay · Cuộn để zoom · Chuột phải để dịch chuyển</footer>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Dependencies & build output
+node_modules/
+dist/
+
+# Local presentation documents (excluded from repository)
+PRESENTATION.md
+*.pdf
+
+# Logs & OS/editor files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/

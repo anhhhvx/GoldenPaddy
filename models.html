@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Paddy — Interactive 3D Presentation (ET4730E)</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; width: 100%; height: 100%; overflow: hidden;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color: #243628; background: #b8ded8;
+    transition: color .25s ease;
+  }
+  #viewport { position: fixed; inset: 0; }
+  canvas { display: block; }
+
+  .glass {
+    position: fixed; z-index: 10;
+    background: rgba(255, 252, 240, 0.90);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    border-radius: 18px;
+    box-shadow: 0 12px 34px rgba(32, 52, 39, 0.16);
+    backdrop-filter: blur(12px);
+    transition: opacity .22s ease, transform .22s ease, background .25s ease, border-color .25s ease, color .25s ease;
+  }
+
+  /* Night mode adaptation matching scene ambiance */
+  body.night { color: #eef3fb; }
+  body.night .glass {
+    background: rgba(21, 34, 52, 0.88);
+    border-color: rgba(160, 198, 255, 0.24);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+    color: #eef3fb;
+  }
+  body.night .subtitle,
+  body.night .spec-k,
+  body.night .meta-count { color: #a7bdd9; }
+  body.night .spec-row { background: rgba(255, 255, 255, 0.06); border-color: rgba(160, 198, 255, 0.14); }
+  body.night .spec-v { color: #f2f6fc; }
+  body.night .pill-btn,
+  body.night select.slide-select {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(160, 198, 255, 0.22);
+    color: #e6eef9;
+  }
+  body.night .pill-btn:hover { background: rgba(160, 198, 255, 0.2); }
+  body.night .pill-btn.active { background: #4d78b0; border-color: #6a96cf; color: #fff; }
+  body.night select.slide-select option { background: #1a293f; color: #eef3fb; }
+  body.night .member-badge { background: rgba(160, 198, 255, 0.18); color: #cde2ff; }
+  body.night .bullets li::marker { color: #8ebdff; }
+
+  body.hide-ui .glass { opacity: 0; pointer-events: none; transform: translateY(-6px); }
+
+  /* Left Presentation Card */
+  #slide-card {
+    top: 20px; left: 20px; bottom: 20px;
+    width: min(392px, calc(100vw - 40px));
+    padding: 20px 22px;
+    display: flex; flex-direction: column; gap: 14px;
+    overflow-y: auto;
+  }
+  .meta-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .member-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 999px;
+    background: rgba(85, 110, 69, 0.14); color: #3f5832;
+  }
+  .meta-count { font-size: 12px; font-weight: 700; color: #5b6e5d; font-variant-numeric: tabular-nums; }
+
+  .course-kicker {
+    font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+    color: #5d744d; margin-bottom: 4px;
+  }
+  body.night .course-kicker { color: #9fc0ea; }
+  #slide-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(22px, 2.2vw, 29px);
+    line-height: 1.12; margin: 0;
+  }
+  .subtitle { font-size: 13px; color: #516453; margin: 5px 0 0; line-height: 1.35; }
+
+  .section-label {
+    font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+    color: #5a704c; margin: 0 0 6px;
+  }
+  body.night .section-label { color: #9ab9e4; }
+
+  .bullets {
+    margin: 0; padding-left: 18px;
+    display: flex; flex-direction: column; gap: 7px;
+    font-size: 13.5px; line-height: 1.48;
+  }
+  .bullets li::marker { color: #556e45; }
+
+  .specs-grid {
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .spec-row {
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(188, 198, 174, 0.55);
+    border-radius: 10px;
+    padding: 7px 10px;
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .spec-k { font-size: 10.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #586c57; }
+  .spec-v { font-size: 12.2px; font-weight: 500; color: #243628; line-height: 1.38; }
+  .spec-v code {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 11.5px; background: rgba(85, 110, 69, 0.11);
+    padding: 1px 4px; border-radius: 4px;
+  }
+  body.night .spec-v code { background: rgba(160, 198, 255, 0.16); }
+  .swatch {
+    display: inline-block; width: 10px; height: 10px; border-radius: 3px;
+    vertical-align: -1px; margin-right: 4px; border: 1px solid rgba(0, 0, 0, 0.18);
+  }
+
+  #slide-extras { display: flex; flex-wrap: wrap; gap: 6px; }
+  #slide-extras:empty { display: none; }
+
+  .progress-bar {
+    height: 4px; width: 100%; border-radius: 999px;
+    background: rgba(85, 110, 69, 0.16); overflow: hidden; margin-top: auto;
+  }
+  .progress-fill {
+    height: 100%; background: #556e45; width: 0%;
+    transition: width .25s ease;
+  }
+  body.night .progress-fill { background: #74a5e8; }
+
+  /* Top-Right Live Controls */
+  #top-bar {
+    top: 20px; right: 20px;
+    padding: 10px 12px;
+    display: flex; flex-direction: column; gap: 8px;
+    max-width: calc(100vw - 440px);
+  }
+  .bar-row {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 5px;
+  }
+  .pill-btn {
+    font: inherit; font-size: 12px; font-weight: 600;
+    border: 1px solid #d0d8c3; border-radius: 9px;
+    background: #fbfaf3; color: #2a3e2e;
+    padding: 6px 10px; cursor: pointer;
+    transition: background .15s ease, color .15s ease;
+  }
+  .pill-btn:hover { background: #e6ecdb; }
+  .pill-btn.active { background: #556e45; border-color: #556e45; color: #fff; }
+  .wind-wrap {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 12px; font-weight: 600; padding: 0 4px;
+  }
+  .wind-wrap input[type="range"] { width: 88px; accent-color: #556e45; margin: 0; }
+
+  /* Bottom Navigation Dock */
+  #nav-dock {
+    right: 20px; bottom: 20px;
+    padding: 8px 10px;
+    display: flex; align-items: center; gap: 7px;
+  }
+  select.slide-select {
+    font: inherit; font-size: 12.5px; font-weight: 600;
+    border: 1px solid #d0d8c3; border-radius: 9px;
+    background: #fbfaf3; color: #243628;
+    padding: 6px 10px; max-width: 240px; cursor: pointer;
+  }
+  .kbd-hint {
+    font-size: 11px; opacity: .72; padding: 0 4px; white-space: nowrap;
+  }
+
+  #restore-ui {
+    position: fixed; z-index: 25; top: 16px; right: 16px;
+    display: none; font: inherit; font-size: 12px; font-weight: 700;
+    padding: 8px 14px; border-radius: 999px;
+    border: 1px solid #556e45; background: rgba(255, 252, 240, 0.92);
+    color: #243628; cursor: pointer;
+  }
+  body.hide-ui #restore-ui { display: block; }
+
+  @media (max-width: 900px) {
+    #slide-card {
+      top: auto; bottom: 68px; left: 12px; right: 12px;
+      width: auto; max-height: 44vh; padding: 14px 16px;
+    }
+    #top-bar { top: 12px; left: 12px; right: 12px; max-width: none; }
+    #nav-dock { left: 12px; right: 12px; bottom: 12px; justify-content: space-between; }
+    .kbd-hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<main id="viewport" aria-label="Golden Paddy Interactive 3D Presentation"></main>
+
+<article id="slide-card" class="glass" aria-live="polite">
+  <div class="meta-row">
+    <span id="member-badge" class="member-badge">OVERVIEW</span>
+    <span id="slide-counter" class="meta-count">01 / 14</span>
+  </div>
+
+  <div>
+    <div id="course-kicker" class="course-kicker">HUST · Computer Graphics (ET4730E)</div>
+    <h1 id="slide-title">Golden Paddy — Hương lúa</h1>
+    <p id="slide-subtitle" class="subtitle"></p>
+  </div>
+
+  <div>
+    <div class="section-label">Presentation Notes</div>
+    <ul id="slide-bullets" class="bullets"></ul>
+  </div>
+
+  <div>
+    <div class="section-label">Original Model Specifications</div>
+    <div id="slide-specs" class="specs-grid"></div>
+  </div>
+
+  <div id="slide-extras"></div>
+
+  <div class="progress-bar" aria-hidden="true">
+    <div id="progress-fill" class="progress-fill"></div>
+  </div>
+</article>
+
+<header id="top-bar" class="glass">
+  <div class="bar-row">
+    <button class="pill-btn" data-time="morning">Morning</button>
+    <button class="pill-btn active" data-time="day">Day</button>
+    <button class="pill-btn" data-time="sunset">Sunset</button>
+    <button class="pill-btn" data-time="night">Night</button>
+  </div>
+  <div class="bar-row">
+    <label class="wind-wrap" for="wind">
+      <span>Wind</span>
+      <input type="range" id="wind" min="0" max="2" value="1" step="0.1">
+      <output id="wind-value">1.0×</output>
+    </label>
+    <button class="pill-btn" id="pause" title="Pause / Resume (Space)">Pause</button>
+    <button class="pill-btn" id="reset" title="Reset Camera (R)">Reset</button>
+    <button class="pill-btn" id="capture" title="Download clean PNG">PNG</button>
+    <button class="pill-btn" id="fullscreen" title="Fullscreen (F)">Full</button>
+    <button class="pill-btn" id="hide-ui" title="Hide UI (H)">Hide</button>
+  </div>
+</header>
+
+<nav id="nav-dock" class="glass" aria-label="Slide Navigation">
+  <button class="pill-btn" id="prev-slide">← Prev</button>
+  <select id="slide-select" class="slide-select" aria-label="Jump to slide"></select>
+  <button class="pill-btn" id="next-slide">Next →</button>
+  <span class="kbd-hint">←/→ Slides · Space · H · F</span>
+</nav>
+
+<button id="restore-ui">Show Slides (H)</button>
+
+<script type="module" src="/src/models.js"></script>
+</body>
+</html>
