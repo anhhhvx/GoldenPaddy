@@ -5,10 +5,10 @@ Cảnh đồng quê Việt Nam 3D tương tác xây dựng hoàn toàn bằng **
 
 ## Thành viên & Phân công nhiệm vụ
 
-| Thành viên | MSSV | Nhiệm vụ phụ trách |
-| :--- | :---: | :--- |
-| **Vũ Đức Minh** | `20233868` | Thiết lập Scene/Camera/Renderer/Shadow; Đế địa hình Diorama & đường làng; 3 ngôi nhà mái ngói (cửa sổ phát sáng ban đêm); 10 cây xanh; Hàng rào gỗ; 4 thửa ruộng lúa (**896 bụi**, `InstancedMesh` & sóng gió); Bù nhìn rơm |
-| **Vũ Xuân Anh** | `20233832` | Kênh mương tưới tiêu & 24 vệt gợn sóng chuyển động; Cầu gỗ 13 ván & lan can; Con trâu đồng quê; Đàn cò 3 con bay vòng vỗ cánh (`THREE.Group`); 3 đám mây trôi; Mặt trời / Mặt trăng & hệ thống ánh sáng 4 buổi + Giao diện điều khiển |
+| Thành viên | Nhiệm vụ phụ trách |
+| :--- | :--- |
+| **Vũ Đức Minh** | Thiết lập Scene/Camera/Renderer/Shadow; Đế địa hình Diorama & đường làng; 3 ngôi nhà mái ngói (cửa sổ phát sáng ban đêm); 10 cây xanh; Hàng rào gỗ; 4 thửa ruộng lúa (**896 bụi**, `InstancedMesh` & sóng gió); Bù nhìn rơm |
+| **Vũ Xuân Anh** | Kênh mương tưới tiêu & 24 vệt gợn sóng chuyển động; Cầu gỗ 13 ván & lan can; Con trâu đồng quê; Đàn cò 3 con bay vòng vỗ cánh (`THREE.Group`); 3 đám mây trôi; Mặt trời / Mặt trăng & hệ thống ánh sáng 4 buổi + Giao diện điều khiển |
 
 ---
 

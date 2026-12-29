@@ -173,8 +173,8 @@ const SLIDES = [
       'Designed as an interactive 3D walkthrough: inspect each model individually and experience the full rural landscape live.',
     ],
     specs: [
-      { k: 'Member 1 · Vũ Đức Minh (20233868)', v: 'Scene/Camera/Shadow Setup · Diorama Terrain & Paths · 3 Village Houses · 10 Shade Trees · Wooden Fence · 4 Rice Fields (<code>896</code> tufts, <code>InstancedMesh</code> + Wind) · Scarecrow' },
-      { k: 'Member 2 · Vũ Xuân Anh (20233832)', v: 'Irrigation Canal & <code>24</code> Ripples · Wooden Bridge · Stylized Buffalo · Flock of <code>3</code> White Storks · <code>3</code> Drifting Clouds · Sky Orb & <code>4</code> Time-of-Day Palettes + UI' },
+      { k: 'Member 1 · Vũ Đức Minh', v: 'Scene/Camera/Shadow Setup · Diorama Terrain & Paths · 3 Village Houses · 10 Shade Trees · Wooden Fence · 4 Rice Fields (<code>896</code> tufts, <code>InstancedMesh</code> + Wind) · Scarecrow' },
+      { k: 'Member 2 · Vũ Xuân Anh', v: 'Irrigation Canal & <code>24</code> Ripples · Wooden Bridge · Stylized Buffalo · Flock of <code>3</code> White Storks · <code>3</code> Drifting Clouds · Sky Orb & <code>4</code> Time-of-Day Palettes + UI' },
       { k: 'Stack & Pipeline', v: '<code>Three.js 0.170</code> · <code>OrthographicCamera</code> · <code>ACESFilmicToneMapping</code> (<code>1.13</code>) · <code>PCFSoftShadowMap</code> (<code>2048×2048</code>)' },
     ],
     isFullWorld: true,
@@ -187,8 +187,8 @@ const SLIDES = [
   // --- 02. MEMBER 1: DIORAMA TERRAIN & SETUP ---
   {
     id: 'diorama',
-    group: 'Member 1 · Vũ Đức Minh (20233868)',
-    badge: 'VŨ ĐỨC MINH (20233868) · 01',
+    group: 'Member 1 · Vũ Đức Minh',
+    badge: 'VŨ ĐỨC MINH · 01',
     title: 'Diorama Terrain & Paths',
     subtitle: 'Base World Geometry, Camera & Shadow Pipeline',
     bullets: [
@@ -219,8 +219,8 @@ const SLIDES = [
   // --- 03. MEMBER 1: VILLAGE HOUSE ---
   {
     id: 'house',
-    group: 'Member 1 · Vũ Đức Minh (20233868)',
-    badge: 'VŨ ĐỨC MINH (20233868) · 02',
+    group: 'Member 1 · Vũ Đức Minh',
+    badge: 'VŨ ĐỨC MINH · 02',
     title: 'Village House',
     subtitle: 'ExtrudeGeometry Gable Roof & Emissive Night Windows',
     bullets: [
@@ -269,8 +269,8 @@ const SLIDES = [
   // --- 04. MEMBER 1: SHADE TREE ---
   {
     id: 'tree',
-    group: 'Member 1 · Vũ Đức Minh (20233868)',
-    badge: 'VŨ ĐỨC MINH (20233868) · 03',
+    group: 'Member 1 · Vũ Đức Minh',
+    badge: 'VŨ ĐỨC MINH · 03',
     title: 'Shade Tree',
     subtitle: 'Low-Poly Cylinder Trunk & 3-Cluster Icosahedron Canopy',
     bullets: [
@@ -301,8 +301,8 @@ const SLIDES = [
   // --- 05. MEMBER 1: WOODEN FENCE ---
   {
     id: 'fence',
-    group: 'Member 1 · Vũ Đức Minh (20233868)',
-    badge: 'VŨ ĐỨC MINH (20233868) · 04',
+    group: 'Member 1 · Vũ Đức Minh',
+    badge: 'VŨ ĐỨC MINH · 04',
     title: 'Wooden Fence',
     subtitle: 'Procedural Modular Posts & Rails',
     bullets: [
@@ -332,8 +332,8 @@ const SLIDES = [
   // --- 06. MEMBER 1: SINGLE RICE TUFT ---
   {
     id: 'rice-tuft',
-    group: 'Member 1 · Vũ Đức Minh (20233868)',
-    badge: 'VŨ ĐỨC MINH (20233868) · 05',
+    group: 'Member 1 · Vũ Đức Minh',
+    badge: 'VŨ ĐỨC MINH · 05',
     title: 'Single Rice Tuft',
     subtitle: 'Custom BufferGeometry Leaves & Merged Grain Panicles',
     bullets: [
@@ -383,8 +383,8 @@ const SLIDES = [
   // --- 07. MEMBER 1: RICE PADDY FIELD (INSTANCEDMESH) ---
   {
     id: 'rice-field',
-    group: 'Member 1 · Vũ Đức Minh (20233868)',
-    badge: 'VŨ ĐỨC MINH (20233868) · 06',
+    group: 'Member 1 · Vũ Đức Minh',
+    badge: 'VŨ ĐỨC MINH · 06',
     title: 'Rice Paddy Field (InstancedMesh)',
     subtitle: '224 Tufts/Plot (896 Total) & Phase-Shifted Wind Wave',
     bullets: [
@@ -440,8 +440,8 @@ const SLIDES = [
   // --- 08. MEMBER 1: SCARECROW ---
   {
     id: 'scarecrow',
-    group: 'Member 1 · Vũ Đức Minh (20233868)',
-    badge: 'VŨ ĐỨC MINH (20233868) · 07',
+    group: 'Member 1 · Vũ Đức Minh',
+    badge: 'VŨ ĐỨC MINH · 07',
     title: 'Scarecrow',
     subtitle: 'Composite Primitives with Vietnamese Conical Hat (Nón lá)',
     bullets: [
@@ -473,8 +473,8 @@ const SLIDES = [
   // --- 09. MEMBER 2: IRRIGATION CANAL & RIPPLES ---
   {
     id: 'canal',
-    group: 'Member 2 · Vũ Xuân Anh (20233832)',
-    badge: 'VŨ XUÂN ANH (20233832) · 08',
+    group: 'Member 2 · Vũ Xuân Anh',
+    badge: 'VŨ XUÂN ANH · 08',
     title: 'Irrigation Canal & Ripples',
     subtitle: 'Dynamic Water Surface & 24 Flowing Translucent Streaks',
     bullets: [
@@ -518,8 +518,8 @@ const SLIDES = [
   // --- 10. MEMBER 2: WOODEN BRIDGE ---
   {
     id: 'bridge',
-    group: 'Member 2 · Vũ Xuân Anh (20233832)',
-    badge: 'VŨ XUÂN ANH (20233832) · 09',
+    group: 'Member 2 · Vũ Xuân Anh',
+    badge: 'VŨ XUÂN ANH · 09',
     title: 'Wooden Bridge',
     subtitle: 'Timber Footbridge with 13 Planks & Side Handrails',
     bullets: [
@@ -555,8 +555,8 @@ const SLIDES = [
   // --- 11. MEMBER 2: STYLIZED BUFFALO ---
   {
     id: 'buffalo',
-    group: 'Member 2 · Vũ Xuân Anh (20233832)',
-    badge: 'VŨ XUÂN ANH (20233832) · 10',
+    group: 'Member 2 · Vũ Xuân Anh',
+    badge: 'VŨ XUÂN ANH · 10',
     title: 'Stylized Buffalo',
     subtitle: 'Primitive Animal Sculpture & Gentle Idle Sway',
     bullets: [
@@ -603,8 +603,8 @@ const SLIDES = [
   // --- 12. MEMBER 2: WHITE STORK ---
   {
     id: 'stork',
-    group: 'Member 2 · Vũ Xuân Anh (20233832)',
-    badge: 'VŨ XUÂN ANH (20233832) · 11',
+    group: 'Member 2 · Vũ Xuân Anh',
+    badge: 'VŨ XUÂN ANH · 11',
     title: 'White Stork',
     subtitle: 'Hierarchical Group Wing Hinges & Elliptical Flight',
     bullets: [
@@ -647,8 +647,8 @@ const SLIDES = [
   // --- 13. MEMBER 2: CLOUDS, SKY ORB & 4 TIME-OF-DAY SYSTEM ---
   {
     id: 'sky',
-    group: 'Member 2 · Vũ Xuân Anh (20233832)',
-    badge: 'VŨ XUÂN ANH (20233832) · 12',
+    group: 'Member 2 · Vũ Xuân Anh',
+    badge: 'VŨ XUÂN ANH · 12',
     title: 'Clouds, Sky Orb & Time-of-Day',
     subtitle: '4 Dynamic Lighting Palettes (Morning · Day · Sunset · Night)',
     bullets: [
@@ -702,8 +702,8 @@ const SLIDES = [
       '<strong>Thank you for listening!</strong> We are happy to answer any questions.',
     ],
     specs: [
-      { k: 'Vũ Đức Minh (20233868)', v: 'Diorama · <code>3</code> Houses · <code>10</code> Trees · Fence · <code>896</code> Rice Tufts · Scarecrow' },
-      { k: 'Vũ Xuân Anh (20233832)', v: 'Canal & <code>24</code> Ripples · Bridge · Buffalo · <code>3</code> Storks · <code>3</code> Clouds · Sky & <code>4</code> Palettes' },
+      { k: 'Vũ Đức Minh', v: 'Diorama · <code>3</code> Houses · <code>10</code> Trees · Fence · <code>896</code> Rice Tufts · Scarecrow' },
+      { k: 'Vũ Xuân Anh', v: 'Canal & <code>24</code> Ripples · Bridge · Buffalo · <code>3</code> Storks · <code>3</code> Clouds · Sky & <code>4</code> Palettes' },
       { k: 'Interactive Features', v: '4 Time Presets · Auto Cycle (<code>8s</code>) · Wind Slider · Pause/Reset · <code>OrbitControls</code>' },
     ],
     isFullWorld: true,
